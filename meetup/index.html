@@ -168,7 +168,7 @@
     <div class="fin-kicker">12월 19일(토) · 오후 4시</div>
     <div class="fin-emoji" id="finEmoji">🎂</div>
     <div class="fin-place" id="finPlace">북문</div>
-    <div class="fin-line">여기서 봐요</div>
+    <div class="fin-line" id="finLine">추천했어요</div>
     <div class="fin-sub" id="finSub">늦게 와도 돼요. 4시부터 자리 잡고 있어요.</div>
     <a class="fin-btn" id="finMap" href="https://map.kakao.com/?q=%EC%88%98%EC%9B%90%20%EB%B6%81%EB%AC%B8" target="_blank" rel="noopener">지도에서 위치 보기</a>
     <button type="button" class="fin-close" id="finClose">닫기</button>
@@ -299,7 +299,8 @@ const finSubEl = document.getElementById("finSub");
 function openFinale(value, by){
   finPlaceEl.textContent = value;
   document.getElementById("finEmoji").textContent = "🎂";
-  finSubEl.textContent = (by ? `${by} 님이 골랐어요. ` : "") + "4시부터, 늦게 와도 OK";
+  document.getElementById("finLine").textContent = `${value}으로 추천되었습니다`;
+  finSubEl.textContent = (by ? `${by} 님이 돌렸어요. ` : "") + "4시부터, 늦게 와도 OK · 다시 돌려도 돼요";
   finaleEl.classList.add("on");
 }
 document.getElementById("finClose").addEventListener("click", ()=>finaleEl.classList.remove("on"));
