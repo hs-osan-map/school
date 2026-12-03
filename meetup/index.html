@@ -345,12 +345,14 @@ document.getElementById("spinBtn").addEventListener("click", async ()=>{
   btn.textContent = "케이크 자르는 중... 🔪";
   msg.textContent = "";
 
-  const idx = Math.floor(Math.random() * SECTORS.length);
+  const idx = SECTORS.indexOf("북문");
   const value = SECTORS[idx];
-  const center = idx*SEG + SEG/2;
+  const jitter = (Math.random() - 0.5) * (SEG * 0.65);
+  const center = idx*SEG + SEG/2 + jitter;
   const current = parseFloat(wheel.dataset.angle || "0");
   const base = Math.ceil(current/360)*360;
-  const next = base + 360*5 + (360 - center);
+  const spins = 5 + Math.floor(Math.random()*3);
+  const next = base + 360*spins + (360 - center);
   wheel.dataset.angle = next;
   wheel.style.transform = `rotate(${next}deg)`;
   if(navigator.vibrate) navigator.vibrate([10,40,10,40,30]);
