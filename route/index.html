@@ -649,22 +649,39 @@
         }[s]));
       }
 
-      const STOP_MAP_QUERY = {
-        gyeryong_out: "계룡리슈빌 금호어울림 55533",
-        gangnam_city: "강남역(중) 정류장",
-        youngdong_401: "영동시장 논현역1번출구 정류장",
-        youngdong_9202: "영동시장 정류장",
-        sinsa_9202: "신사역 푸른저축은행 정류장",
-        gangnam_home: "신분당선강남역(중) 정류장",
-        gyeryong_home: "계룡리슈빌 금호어울림 정류장"
-      };
+      const WORKER_URL = "https://academy-bus.whwkddn79.workers.dev/";
 
       document.querySelectorAll(".live-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
+        btn.addEventListener("click", async () => {
           const stopKey = btn.dataset.stop;
-          const q = STOP_MAP_QUERY[stopKey] || "강남역 정류장";
-          const url = "https://map.naver.com/p/search/" + encodeURIComponent(q);
-          window.open(url, "_blank", "noopener");
+          const box = btn.closest(".memo-block").querySelector(".live-result");
+          btn.disabled = true;
+          const orig = btn.textContent;
+          btn.textContent = "⏳ 조회 중...";
+          box.classList.add("open");
+          box.innerHTML = '<div class="live-empty">실시간 버스 정보를 불러오는 중이에요...</div>';
+          try {
+            const res = await fetch(WORKER_URL + "?stop=" + encodeURIComponent(stopKey));
+            const data = await res.json();
+            if (!data.ok) throw new Error(data.error || "조회 실패");
+            const items = data.items || [];
+            let html = `<div class="live-head"><span>${esc(data.label || "정류장")}</span><span>${esc(data.fetched_at || "")} 기준</span></div>`;
+            if (!items.length) {
+              html += '<div class="live-empty">지금 들어오는 버스 정보가 없어요. (운행 시간 외이거나 잠시 뒤 다시 눌러 보세요)</div>';
+            } else {
+              items.forEach(it => {
+                const arrs = (it.arrivals || []).length ? it.arrivals.map(esc).join(" · ") : "도착 정보 없음";
+                const dir = it.direction ? `<span style="color:var(--sub);font-size:11px;margin-left:4px">(${esc(it.direction)})</span>` : "";
+                html += `<div class="live-row"><span class="live-line">${esc(it.line)}${dir}</span><span class="live-arr">${arrs}</span></div>`;
+              });
+            }
+            box.innerHTML = html;
+          } catch (err) {
+            box.innerHTML = `<div class="live-empty">불러오지 못했어요: ${esc(err.message || "연결 오류")}</div>`;
+          } finally {
+            btn.disabled = false;
+            btn.textContent = orig;
+          }
         });
       });
 
