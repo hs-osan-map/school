@@ -45,6 +45,9 @@
   /* 선택 버튼 */
   .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .gridn{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+  .opt.name{padding:12px 4px;font-size:14px;gap:2px}
+  .opt.name .e{font-size:22px}
   .opt{
     border:2px solid var(--line);background:transparent;color:var(--text);
     border-radius:18px;padding:14px 6px;font-size:15px;font-weight:800;
@@ -137,9 +140,9 @@
   </div>
 
   <div class="card">
-    <div class="step"><span class="num">3</span><span class="step-title">이름만 쓰고 던지기</span></div>
-    <input id="nameInput" type="text" placeholder="예: 장우" maxlength="12" />
-    <button type="button" class="throw" id="throwBtn">표 던지기 🎯</button>
+    <div class="step"><span class="num">3</span><span class="step-title">내 이름 고르고 던지기</span></div>
+    <div class="gridn" id="nameOpts"></div>
+    <button type="button" class="throw" id="throwBtn">내 표 던지기 🎯</button>
     <div class="msg" id="msg"></div>
   </div>
 
@@ -173,7 +176,10 @@
 const WORKER = "https://friend-meetup.whwkddn79.workers.dev";
 const PLACES = ["북문","역전","인계동"];
 const TIMES = ["17시","18시","19시","20시"];
-const AVATARS = ["🐯","🐼","🦊","🐻","🐨","🐸","🐷","🦁","🐙","🐵"];
+const NAMES = [
+  ["조장우","🐯"],["이명규","🐼"],["박제드","🦊"],["이희태","🐻"],["이한규","🐨"]
+];
+const EMOJI = Object.fromEntries(NAMES);
 let state = { votes: [] };
 
 (function dday(){
@@ -198,6 +204,10 @@ function pick(groupId, multi){
 }
 pick("placeOpts", false);
 pick("timeOpts", false);
+
+document.getElementById("nameOpts").innerHTML = NAMES.map(([n,e])=>`
+  <button type="button" class="opt name" data-val="${n}"><span class="e">${e}</span>${n}</button>`).join("");
+pick("nameOpts", false);
 
 function bars(el, keys, votes, field){
   const counts = {}; keys.forEach(k=>counts[k]={n:0,who:[]});
@@ -250,7 +260,7 @@ function render(){
   }
   list.innerHTML = votes.map((v,i)=>`
     <div class="friend">
-      <span class="av">${AVATARS[i % AVATARS.length]}</span>
+      <span class="av">${EMOJI[v.name] || "🙂"}</span>
       <div>
         <div class="nm">${esc(v.name)}</div>
         <div class="dt">${esc((v.places||[])[0] || "장소 미정")} · ${esc(v.time || "시간 미정")}</div>
@@ -285,12 +295,12 @@ async function load(){
 document.getElementById("refreshBtn").addEventListener("click", load);
 
 document.getElementById("throwBtn").addEventListener("click", async ()=>{
-  const name = document.getElementById("nameInput").value.trim();
+  const name = document.querySelector("#nameOpts .opt.on")?.dataset.val;
   const place = document.querySelector("#placeOpts .opt.on")?.dataset.val;
   const time = document.querySelector("#timeOpts .opt.on")?.dataset.val;
   const msg = document.getElementById("msg");
 
-  if(!name){ msg.style.color = "var(--pick)"; msg.textContent = "이름 먼저 적어 주세요!"; return; }
+  if(!name){ msg.style.color = "var(--pick)"; msg.textContent = "내 이름을 먼저 골라 주세요!"; return; }
   if(!place || !time){ msg.style.color = "var(--pick)"; msg.textContent = "장소랑 시간 둘 다 골라 주세요!"; return; }
 
   const btn = document.getElementById("throwBtn");
@@ -305,6 +315,7 @@ document.getElementById("throwBtn").addEventListener("click", async ()=>{
     if(!d.ok) throw new Error(d.error || "오류");
     state = d.state;
     localStorage.setItem("meetup_name", name);
+    document.querySelectorAll("#nameOpts .opt").forEach(b=>b.classList.toggle("on", b.dataset.val===name));
     render();
     confetti();
     msg.style.color = "var(--go)";
@@ -318,7 +329,9 @@ document.getElementById("throwBtn").addEventListener("click", async ()=>{
 });
 
 const saved = localStorage.getItem("meetup_name");
-if(saved) document.getElementById("nameInput").value = saved;
+if(saved && EMOJI[saved]){
+  document.querySelectorAll("#nameOpts .opt").forEach(b=>b.classList.toggle("on", b.dataset.val===saved));
+}
 load();
 setInterval(load, 20000);
 </script>
