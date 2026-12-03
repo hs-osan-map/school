@@ -169,9 +169,12 @@ document.querySelectorAll("#nameOpts .nm").forEach(b=>{
     if(navigator.vibrate) navigator.vibrate(8);
   });
 });
-const savedName = localStorage.getItem("meetup_name");
-if(savedName && EMOJI[savedName]){
-  document.querySelectorAll("#nameOpts .nm").forEach(b=>b.classList.toggle("on", b.dataset.val===savedName));
+const urlName = new URLSearchParams(location.search).get("name");
+const preName = (urlName && EMOJI[urlName]) ? urlName : localStorage.getItem("meetup_name");
+if(preName && EMOJI[preName]){
+  document.querySelectorAll("#nameOpts .nm").forEach(b=>b.classList.toggle("on", b.dataset.val===preName));
+  const msgEl = document.getElementById("msg");
+  if(urlName && EMOJI[urlName]) msgEl.textContent = `${urlName} 님 이름은 이미 찍혔어요. 룰렛만 돌리면 끝!`;
 }
 
 function confetti(){
