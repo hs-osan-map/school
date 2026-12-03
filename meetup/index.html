@@ -205,7 +205,7 @@
     </div>
     <div class="names" id="nameOpts"></div>
     <button type="button" class="throw" id="spinBtn">케이크 돌리기 🎂</button>
-    <div class="msg" id="msg">이름은 누가 돌렸는지 남기는 용도예요</div>
+    <div class="msg" id="msg"></div>
   </div>
 
   <div class="card" id="histCard" style="display:none">
@@ -270,9 +270,6 @@ const urlName = new URLSearchParams(location.search).get("name");
 const preName = (urlName && EMOJI[urlName]) ? urlName : localStorage.getItem("meetup_name");
 if(preName && EMOJI[preName]){
   document.querySelectorAll("#nameOpts .nm").forEach(b=>b.classList.toggle("on", b.dataset.val===preName));
-  if(urlName && EMOJI[urlName]){
-    document.getElementById("msg").textContent = `${urlName} 님 이름은 이미 찍혔어요. 룰렛만 돌리면 끝!`;
-  }
 }
 
 function confetti(){
