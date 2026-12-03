@@ -27,7 +27,6 @@
   }
   .wrap{max-width:520px;margin:0 auto}
 
-  /* hero */
   .hero{text-align:center;padding:10px 0 18px}
   .party{font-size:44px;line-height:1;animation:bob 2.2s ease-in-out infinite}
   @keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-8px) rotate(4deg)}}
@@ -42,12 +41,9 @@
     font-size:13px;font-weight:800;display:grid;place-items:center;flex:0 0 auto}
   .step-title{font-size:17px;font-weight:800;letter-spacing:-.3px}
 
-  /* 선택 버튼 */
   .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
   .gridn{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-  .opt.name{padding:12px 4px;font-size:14px;gap:2px}
-  .opt.name .e{font-size:22px}
   .opt{
     border:2px solid var(--line);background:transparent;color:var(--text);
     border-radius:18px;padding:14px 6px;font-size:15px;font-weight:800;
@@ -58,15 +54,15 @@
   .opt:active{transform:scale(.94)}
   .opt.on{border-color:var(--pick);background:linear-gradient(135deg,var(--pick),var(--pick2));
     color:#fff;transform:scale(1.04);box-shadow:0 8px 18px rgba(255,107,53,.3)}
-
-  input[type=text]{
-    width:100%;padding:14px 16px;border-radius:16px;border:2px solid var(--line);
-    background:transparent;color:var(--text);font-size:16px;font-weight:700;outline:none}
-  input[type=text]:focus{border-color:var(--pick)}
+  .opt.name{padding:12px 4px;font-size:14px;gap:2px}
+  .opt.name .e{font-size:22px}
+  .opt.any{grid-column:1 / -1;flex-direction:row;gap:8px;padding:12px;font-size:14px;
+    border-style:dashed;color:var(--sub)}
+  .opt.any.on{color:#fff;border-style:solid}
 
   .throw{
     width:100%;border:none;border-radius:20px;padding:17px;font-size:18px;font-weight:900;
-    color:#fff;cursor:pointer;margin-top:4px;letter-spacing:-.3px;
+    color:#fff;cursor:pointer;margin-top:12px;letter-spacing:-.3px;
     background:linear-gradient(135deg,var(--pick),var(--pick2));
     box-shadow:0 10px 22px rgba(255,107,53,.35);transition:transform .12s ease;
   }
@@ -74,7 +70,6 @@
   .throw:disabled{opacity:.6}
   .msg{text-align:center;font-size:13px;font-weight:700;min-height:18px;margin-top:10px;color:var(--go)}
 
-  /* 현황 */
   .rank{margin-bottom:14px}
   .rank:last-child{margin-bottom:0}
   .rank-top{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;font-weight:800;margin-bottom:6px}
@@ -84,6 +79,8 @@
     width:0;transition:width .5s cubic-bezier(.34,1.56,.64,1)}
   .fill.win{background:linear-gradient(90deg,var(--go),#a3e635)}
   .who{font-size:12px;color:var(--sub);margin-top:5px}
+  .any-row{border-top:1px dashed var(--line);margin-top:12px;padding-top:10px;
+    font-size:13px;color:var(--sub)}
 
   .crown-card{background:linear-gradient(135deg,var(--pick),var(--pick2));color:#fff;border-radius:20px;
     padding:16px;text-align:center;margin-bottom:14px;box-shadow:0 10px 24px rgba(255,107,53,.3)}
@@ -105,8 +102,6 @@
   #confetti{position:fixed;inset:0;pointer-events:none;z-index:99;overflow:hidden}
   .bit{position:absolute;width:9px;height:14px;border-radius:2px;animation:fall 1.5s ease-in forwards}
   @keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.9}}
-  .pop{animation:pop .4s ease}
-  @keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.06)}100%{transform:scale(1)}}
 </style>
 </head>
 <body>
@@ -122,20 +117,20 @@
 
   <div class="card">
     <div class="step"><span class="num">1</span><span class="step-title">어디서 볼까?</span></div>
-    <div class="grid" id="placeOpts">
+    <div class="grid2" id="placeOpts">
       <button type="button" class="opt" data-val="북문"><span class="e">🏯</span>북문</button>
-      <button type="button" class="opt" data-val="역전"><span class="e">🚉</span>역전</button>
       <button type="button" class="opt" data-val="인계동"><span class="e">🍜</span>인계동</button>
+      <button type="button" class="opt any" data-val=""><span class="e">🙅</span>아무거나 좋아</button>
     </div>
   </div>
 
   <div class="card">
     <div class="step"><span class="num">2</span><span class="step-title">몇 시에 볼까?</span></div>
     <div class="grid2" id="timeOpts">
+      <button type="button" class="opt" data-val="16시"><span class="e">☀️</span>4시</button>
       <button type="button" class="opt" data-val="17시"><span class="e">🌅</span>5시</button>
       <button type="button" class="opt" data-val="18시"><span class="e">🌆</span>6시</button>
-      <button type="button" class="opt" data-val="19시"><span class="e">🌙</span>7시</button>
-      <button type="button" class="opt" data-val="20시"><span class="e">🌃</span>8시</button>
+      <button type="button" class="opt any" data-val="상관없음"><span class="e">🙅</span>아무거나 좋아</button>
     </div>
   </div>
 
@@ -157,11 +152,13 @@
       <button type="button" class="refresh" id="refreshBtn">새로고침</button>
     </div>
     <div id="placeBars"></div>
+    <div class="any-row" id="placeAny"></div>
   </div>
 
   <div class="card">
     <div class="head"><span class="step-title">시간 순위</span></div>
     <div id="timeBars"></div>
+    <div class="any-row" id="timeAny"></div>
   </div>
 
   <div class="card">
@@ -174,8 +171,8 @@
 
 <script>
 const WORKER = "https://friend-meetup.whwkddn79.workers.dev";
-const PLACES = ["북문","역전","인계동"];
-const TIMES = ["17시","18시","19시","20시"];
+const PLACES = ["북문","인계동"];
+const TIMES = ["16시","17시","18시"];
 const NAMES = [
   ["조장우","🐯"],["이명규","🐼"],["박제드","🦊"],["이희태","🐻"],["이한규","🐨"]
 ];
@@ -192,28 +189,31 @@ let state = { votes: [] };
 })();
 
 const esc = s => String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const label = t => t === "상관없음" ? "아무거나" : t;
 
-function pick(groupId, multi){
+function pick(groupId){
   document.querySelectorAll(`#${groupId} .opt`).forEach(b=>{
     b.addEventListener("click",()=>{
-      if(!multi) document.querySelectorAll(`#${groupId} .opt`).forEach(x=>x.classList.remove("on"));
-      b.classList.toggle("on");
+      document.querySelectorAll(`#${groupId} .opt`).forEach(x=>x.classList.remove("on"));
+      b.classList.add("on");
       if(navigator.vibrate) navigator.vibrate(8);
     });
   });
 }
-pick("placeOpts", false);
-pick("timeOpts", false);
+pick("placeOpts");
+pick("timeOpts");
 
 document.getElementById("nameOpts").innerHTML = NAMES.map(([n,e])=>`
   <button type="button" class="opt name" data-val="${n}"><span class="e">${e}</span>${n}</button>`).join("");
-pick("nameOpts", false);
+pick("nameOpts");
 
 function bars(el, keys, votes, field){
   const counts = {}; keys.forEach(k=>counts[k]={n:0,who:[]});
+  const any = {n:0,who:[]};
   votes.forEach(v=>{
     const val = field==="places" ? (v.places||[])[0] : v.time;
     if(counts[val]){ counts[val].n++; counts[val].who.push(v.name); }
+    else { any.n++; any.who.push(v.name); }
   });
   const max = Math.max(1, ...keys.map(k=>counts[k].n));
   const top = Math.max(...keys.map(k=>counts[k].n));
@@ -221,34 +221,34 @@ function bars(el, keys, votes, field){
     const c = counts[k];
     const pct = Math.round(c.n/max*100);
     const win = top>0 && c.n===top;
-    const medal = win ? "👑 " : "";
     return `<div class="rank">
-      <div class="rank-top"><span>${medal}${k}</span><span class="rank-n">${c.n}표</span></div>
+      <div class="rank-top"><span>${win?"👑 ":""}${label(k)}</span><span class="rank-n">${c.n}표</span></div>
       <div class="track"><div class="fill ${win?"win":""}" style="width:${pct}%"></div></div>
       <div class="who">${c.who.length?esc(c.who.join(", ")):"아직 없음"}</div>
     </div>`;
   }).join("");
+  return { counts, any, top };
 }
 
 function render(){
   const votes = state.votes || [];
   document.getElementById("total").textContent = votes.length;
 
-  bars(document.getElementById("placeBars"), PLACES, votes, "places");
-  bars(document.getElementById("timeBars"), TIMES, votes, "time");
+  const p = bars(document.getElementById("placeBars"), PLACES, votes, "places");
+  const t = bars(document.getElementById("timeBars"), TIMES, votes, "time");
 
-  const pc = {}; PLACES.forEach(p=>pc[p]=0);
-  votes.forEach(v=>{ const p=(v.places||[])[0]; if(pc[p]!==undefined) pc[p]++; });
-  const tc = {}; TIMES.forEach(t=>tc[t]=0);
-  votes.forEach(v=>{ if(tc[v.time]!==undefined) tc[v.time]++; });
+  document.getElementById("placeAny").innerHTML =
+    `🙅 아무거나 좋아 <b>${p.any.n}명</b>` + (p.any.n ? ` · ${esc(p.any.who.join(", "))}` : "");
+  document.getElementById("timeAny").innerHTML =
+    `🙅 아무거나 좋아 <b>${t.any.n}명</b>` + (t.any.n ? ` · ${esc(t.any.who.join(", "))}` : "");
 
-  const bestPlace = Object.entries(pc).sort((a,b)=>b[1]-a[1])[0];
-  const bestTime = Object.entries(tc).sort((a,b)=>b[1]-a[1])[0];
+  const sortedP = Object.entries(p.counts).sort((a,b)=>b[1].n-a[1].n);
+  const sortedT = Object.entries(t.counts).sort((a,b)=>b[1].n-a[1].n);
   const crown = document.getElementById("crownCard");
-  if(bestPlace && bestPlace[1] > 0){
+  if(sortedP[0] && sortedP[0][1].n > 0){
     crown.style.display = "block";
-    document.getElementById("crownText").textContent =
-      `${bestPlace[0]} · ${bestTime && bestTime[1] > 0 ? bestTime[0] : "시간 미정"}`;
+    const tp = sortedT[0] && sortedT[0][1].n > 0 ? label(sortedT[0][0]) : "시간 미정";
+    document.getElementById("crownText").textContent = `${label(sortedP[0][0])} · ${tp}`;
   } else {
     crown.style.display = "none";
   }
@@ -258,12 +258,12 @@ function render(){
     list.innerHTML = '<div class="empty">아직 아무도 없어요. 첫 표를 던져 보세요!</div>';
     return;
   }
-  list.innerHTML = votes.map((v,i)=>`
+  list.innerHTML = votes.map(v=>`
     <div class="friend">
       <span class="av">${EMOJI[v.name] || "🙂"}</span>
       <div>
         <div class="nm">${esc(v.name)}</div>
-        <div class="dt">${esc((v.places||[])[0] || "장소 미정")} · ${esc(v.time || "시간 미정")}</div>
+        <div class="dt">${esc(label((v.places||[])[0] || "상관없음"))} · ${esc(label(v.time || "상관없음"))}</div>
       </div>
     </div>`).join("");
 }
@@ -301,7 +301,9 @@ document.getElementById("throwBtn").addEventListener("click", async ()=>{
   const msg = document.getElementById("msg");
 
   if(!name){ msg.style.color = "var(--pick)"; msg.textContent = "내 이름을 먼저 골라 주세요!"; return; }
-  if(!place || !time){ msg.style.color = "var(--pick)"; msg.textContent = "장소랑 시간 둘 다 골라 주세요!"; return; }
+  if(place === undefined || time === undefined){
+    msg.style.color = "var(--pick)"; msg.textContent = "장소랑 시간 둘 다 골라 주세요!"; return;
+  }
 
   const btn = document.getElementById("throwBtn");
   btn.disabled = true; btn.textContent = "던지는 중... 🌀";
@@ -309,22 +311,27 @@ document.getElementById("throwBtn").addEventListener("click", async ()=>{
     const r = await fetch(WORKER + "/vote", {
       method:"POST",
       headers:{"Content-Type":"application/json"},
-      body: JSON.stringify({name, status:"참석", places:[place], time, note:""})
+      body: JSON.stringify({
+        name,
+        status:"참석",
+        places: place ? [place] : [],
+        time: time || "상관없음",
+        note:""
+      })
     });
     const d = await r.json();
     if(!d.ok) throw new Error(d.error || "오류");
     state = d.state;
     localStorage.setItem("meetup_name", name);
-    document.querySelectorAll("#nameOpts .opt").forEach(b=>b.classList.toggle("on", b.dataset.val===name));
     render();
     confetti();
     msg.style.color = "var(--go)";
-    msg.textContent = `${name} 님 표 접수! ${place} ${time} 🎉`;
+    msg.textContent = `${name} 님 표 접수! ${place || "아무거나"} · ${label(time || "상관없음")} 🎉`;
   }catch(e){
     msg.style.color = "var(--pick)";
     msg.textContent = "앗, 저장이 안 됐어요. 다시 한 번!";
   }finally{
-    btn.disabled = false; btn.textContent = "표 던지기 🎯";
+    btn.disabled = false; btn.textContent = "내 표 던지기 🎯";
   }
 });
 
