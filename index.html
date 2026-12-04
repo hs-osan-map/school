@@ -308,7 +308,17 @@ map.on('zoomend',()=>{
   });
   drawDongLabels();
 });
-setTimeout(fitAll,250);
+const urlSchool=new URLSearchParams(location.search).get('school')?.trim()||'';
+const focusTarget=urlSchool?SCHOOLS.find(x=>x.n===urlSchool||x.n.replace(/초등학교$/,'초')===urlSchool.replace(/초등학교$/,'초')):null;
+if(focusTarget){
+  setTimeout(()=>{
+    map.setView([focusTarget.la,focusTarget.lo],15);
+    const m=markers.get(focusTarget.n);
+    if(m) m.main.openPopup();
+  },250);
+}else{
+  setTimeout(fitAll,250);
+}
 render();
 }
 </script>
